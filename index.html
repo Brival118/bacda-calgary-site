@@ -180,6 +180,8 @@ section.block + section.block{border-top:1px solid var(--line)}
 .meet .txt{display:grid;gap:.15rem;min-width:0;flex:1 1 240px}
 .meet .txt b{font-family:var(--f-display);font-size:1.25rem}
 .meet .txt span{color:var(--muted)}
+.meet.xmas{border-left-color:var(--clay)}
+.meet.xmas .cal .m{background:var(--forest-2)}
 
 /* gallery placeholders */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
@@ -348,6 +350,7 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
         <div><b>6</b><span>Community program areas</span></div>
       </div>
       <div class="meet" id="nextMeetHome"></div>
+      <div class="meet xmas" id="nextXmasHome" hidden></div>
     </div>
   </section>
 
@@ -534,7 +537,25 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
   <section class="block"><div class="wrap stack" style="gap:1.4rem">
     <div class="stack" style="gap:.5rem"><span class="eyebrow">Upcoming</span><h2>Upcoming events</h2></div>
     <div class="meet" id="nextMeetEvents"></div>
+    <div class="meet xmas" id="nextXmasEvents"></div>
     <p style="color:var(--muted);max-width:66ch">Stay connected with BACDA Calgary for announcements about upcoming cultural celebrations, meetings, social gatherings and community initiatives. New events are posted on the <a href="#news">News</a> page.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap split">
+    <div class="stack" style="gap:1rem">
+      <span class="eyebrow">Annual tradition · December 25</span>
+      <h2>Our yearly Christmas party</h2>
+      <p style="color:var(--muted)">Every year on December 25, BACDA Calgary members and families come together to celebrate Christmas. The party is financed by our members, who contribute the food and a Christmas gift for every one of our children.</p>
+      <ul class="tick">
+        <li>Held every year on December 25</li>
+        <li>Food provided through member contributions</li>
+        <li>A Christmas gift for all our kids</li>
+        <li>Members, families and children all welcome</li>
+      </ul>
+      <p style="color:var(--muted);font-size:.95rem">Contact the leadership for this year's venue and how to contribute.</p>
+      <div class="btns"><a class="btn clay" href="#album-2023-christmas-party">See photos from past parties</a></div>
+    </div>
+    <a class="feature" href="#album-2023-christmas-party" style="max-width:420px;justify-self:center"><img src="photos/albums/2023-christmas-party/05.jpg" alt="A child receiving a Christmas gift at the BACDA Christmas party" loading="lazy" style="max-height:560px;object-fit:cover"></a>
   </div></section>
 
   <section class="block"><div class="wrap stack" style="gap:1.6rem">
@@ -684,6 +705,7 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
   <section class="block"><div class="wrap stack" style="gap:1.4rem">
     <div class="news">
       <article class="item"><span class="tag">Announcement</span><div><h3>Membership renewal and registration for 2027 is open</h3><p>Please contact the Financial Secretary to renew or register. Dues are $20 registration plus $50 trouble fund, valid January 1 to December 31.</p></div></article>
+      <article class="item"><span class="tag">Christmas</span><div><h3>Annual Christmas party: December 25</h3><p id="newsXmas">Our Christmas party is held every year on December 25. Members contribute the food and a Christmas gift for all our kids.</p></div></article>
       <article class="item"><span class="tag">Meetings</span><div><h3>Monthly meetings: second Saturday of each month</h3><p id="newsMeet">Our monthly members' meeting takes place on the second Saturday of every month.</p></div></article>
       <article class="item"><span class="tag quiet">Activities</span><div><h3>Upcoming activities and events</h3><p>No new activities have been announced yet. Check back here for cultural celebrations, social gatherings and community initiatives.</p></div></article>
     </div>
@@ -790,17 +812,30 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
   document.getElementById('newsMeet').textContent = `Our monthly members' meeting takes place on the second Saturday of every month. The next one is ${full}.`;
   document.getElementById('yr').textContent = now.getFullYear();
 
+  /* ---------- annual Christmas party: every December 25 ---------- */
+  let xmas = new Date(today.getFullYear(), 11, 25);
+  if (xmas < today) xmas = new Date(today.getFullYear()+1, 11, 25);
+  const xDays = Math.round((xmas - today)/86400000);
+  const xWhen = xDays===0 ? 'Today' : xDays===1 ? 'Tomorrow' : `In ${xDays} days`;
+  const xFull = xmas.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  const xmasHTML = `<div class="cal" aria-hidden="true"><div class="m">DEC</div><div class="d">25</div></div>
+    <div class="txt"><span class="eyebrow">Annual Christmas party · ${xWhen}</span><b>${xFull}</b><span>Members contribute the food and a Christmas gift for all our kids. Contact the leadership for the venue.</span></div>`;
+  document.getElementById('nextXmasEvents').innerHTML = xmasHTML;
+  const xh = document.getElementById('nextXmasHome');
+  xh.innerHTML = xmasHTML; xh.hidden = !(today.getMonth() >= 10);   /* shown on the home page in November and December */
+  document.getElementById('newsXmas').textContent = `Our Christmas party is held every year on December 25. This year's is ${xFull}. Members contribute the food and a Christmas gift for all our kids.`;
+
   /* ---------- photo albums ----------
      To add an album: put its photos in photos/albums/<id>/ (01.jpg, 02.jpg, ...),
      then add an entry below. Newest albums show first. An album with no photos
      shows "Photos coming soon".
      category: christmas | meeting | social | culture | fundraiser            */
   const ALBUMS = [
-    { id:"2026-christmas-party", title:"2026 Christmas Party", date:"2026-12", category:"christmas",
-      location:"Calgary, Alberta", description:"Our annual Christmas celebration with members, families and children.", photos:[] },
+    { id:"2026-christmas-party", title:"2026 Christmas Party", date:"2026-12-25", category:"christmas",
+      location:"Calgary, Alberta", description:"Our annual December 25 Christmas party, with food from our members and a gift for every child.", photos:[] },
     { id:"2026-07-summer-bbq-sylvan-lake", title:"Summer BBQ at Sylvan Lake", date:"2026-07", category:"social",
       location:"Sylvan Lake, Alberta", description:"A summer day at the lake with food, games and good company.", photos:[] },
-    { id:"2023-christmas-party", title:"2023 Christmas Party", date:"2023-12", category:"christmas",
+    { id:"2023-christmas-party", title:"2023 Christmas Party", date:"2023-12-25", category:"christmas",
       location:"Calgary, Alberta", description:"Santa visited the children's Christmas party with gifts for every child.",
       photos:["01","02","03","04","05","06","07","08","09"].map(n => [n+".jpg","Children's Christmas party"]) },
     { id:"2022-04-gathering", title:"April 2022 Gathering", date:"2022-04", category:"culture",
