@@ -562,9 +562,9 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
         <li>Members, families and children all welcome</li>
       </ul>
       <p style="color:var(--muted);font-size:.95rem">Contact the leadership for this year's venue and how to contribute.</p>
-      <div class="btns"><a class="btn clay" href="#album-2023-christmas-party">See photos from past parties</a></div>
+      <div class="btns"><a class="btn clay" href="#gallery">See photos from past parties</a></div>
     </div>
-    <a class="feature" href="#album-2023-christmas-party" style="max-width:420px;justify-self:center"><img src="photos/albums/2023-christmas-party/05.jpg" alt="A child receiving a Christmas gift at the BACDA Christmas party" loading="lazy" style="max-height:560px;object-fit:cover"></a>
+    <a class="feature" href="#album-2025-christmas-party" style="max-width:420px;justify-self:center"><img src="photos/albums/2025-christmas-party/14.jpg" alt="A child with Santa at the 2025 BACDA Christmas party" loading="lazy" style="max-height:560px;object-fit:cover"></a>
   </div></section>
 
   <section class="block"><div class="wrap stack" style="gap:1.6rem">
@@ -850,6 +850,9 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
         ["06.jpg","Cheering on the skippers"],["07.jpg","Lining up for tug of war"],["08.jpg","Tug of war"],
         ["09.jpg","Tug of war"],["10.jpg","Tug of war"],["11.jpg","Tug of war"],
         ["12.jpg","The kids at Sylvan Lake"],["13.jpg","Dancing on the beach"],["14.jpg","Dancing on the beach"]] },
+    { id:"2025-christmas-party", title:"2025 Christmas Party", date:"2025-12-25", category:"christmas",
+      location:"Calgary, Alberta", description:"Santa handed out a Christmas gift to every child, with food and music from our members.",
+      photos:Array.from({length:17}, (_,i) => [String(i+1).padStart(2,'0')+".jpg", i===15 ? "With Santa at the Christmas party" : "A gift from Santa at the 2025 Christmas party"]) },
     { id:"2023-christmas-party", title:"2023 Christmas Party", date:"2023-12-25", category:"christmas",
       location:"Calgary, Alberta", description:"Santa visited the children's Christmas party with gifts for every child.",
       photos:["01","02","03","04","05","06","07","08","09"].map(n => [n+".jpg","Children's Christmas party"]) },
