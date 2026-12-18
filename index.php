@@ -228,6 +228,11 @@ button.feature img{max-height:640px;object-fit:cover}
 .yearhead h2{font-size:1.8rem}
 .yearhead span{color:var(--muted);font-size:.9rem}
 .back{font-weight:600;justify-self:start}
+#avGrid{display:block;columns:3 260px;column-gap:.8rem}
+#avGrid button{aspect-ratio:auto;margin-bottom:.8rem;break-inside:avoid;width:100%}
+#avGrid img{height:auto}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;align-items:start}
+.videos video{max-height:420px;object-fit:contain}
 .soon{display:grid;gap:.3rem;padding:2rem;border:1.5px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
 .soon b{font-family:var(--f-display);font-size:1.3rem;color:var(--fg)}
 .empty-note{color:var(--muted)}
@@ -837,8 +842,14 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
   const ALBUMS = [
     { id:"2026-christmas-party", title:"2026 Christmas Party", date:"2026-12-25", category:"christmas",
       location:"Calgary, Alberta", description:"Our annual December 25 Christmas party, with food from our members and a gift for every child.", photos:[] },
-    { id:"2026-07-summer-bbq-sylvan-lake", title:"Summer BBQ at Sylvan Lake", date:"2026-07", category:"social",
-      location:"Sylvan Lake, Alberta", description:"A summer day at the lake with food, games and good company.", photos:[] },
+    { id:"2026-07-summer-bbq-sylvan-lake", title:"Summer BBQ at Sylvan Lake", date:"2026-07-25", category:"social",
+      location:"Sylvan Lake, Alberta", description:"A summer day on the beach at Sylvan Lake with food, skipping rope, tug of war, dancing and plenty of fun for the kids.",
+      videos:[ { src:"video-1.mp4", poster:"video-1-poster.jpg" }, { src:"video-2.mp4", poster:"video-2-poster.jpg" }, { src:"video-3.mp4", poster:"video-3-poster.jpg" } ],
+      photos:[["01.jpg","Members and families at Sylvan Lake"],["02.jpg","BACDA members in their association shirts"],
+        ["03.jpg","Skipping rope on the beach"],["04.jpg","Skipping rope"],["05.jpg","Taking a turn at skipping rope"],
+        ["06.jpg","Cheering on the skippers"],["07.jpg","Lining up for tug of war"],["08.jpg","Tug of war"],
+        ["09.jpg","Tug of war"],["10.jpg","Tug of war"],["11.jpg","Tug of war"],
+        ["12.jpg","The kids at Sylvan Lake"],["13.jpg","Dancing on the beach"],["14.jpg","Dancing on the beach"]] },
     { id:"2023-christmas-party", title:"2023 Christmas Party", date:"2023-12-25", category:"christmas",
       location:"Calgary, Alberta", description:"Santa visited the children's Christmas party with gifts for every child.",
       photos:["01","02","03","04","05","06","07","08","09"].map(n => [n+".jpg","Children's Christmas party"]) },
@@ -858,12 +869,13 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
   ];
   const CATS = { all:"All albums", christmas:"Christmas parties", meeting:"Monthly meetings", social:"Social outings", culture:"Cultural celebrations", fundraiser:"Fundraisers" };
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  ALBUMS.forEach(a => { a.videos = a.videos || (a.video ? [a.video] : []); });
   ALBUMS.sort((x,y) => y.date.localeCompare(x.date));
   const dir = a => `photos/albums/${a.id}/`;
   const fmtDate = d => { const [y,m,day] = d.split('-').map(Number); return (day ? `${MONTHS[m-1]} ${day}, ` : m ? `${MONTHS[m-1]} ` : '') + y; };
   const card = a => {
     const n = a.photos.length;
-    const cover = n ? `<div class="cover"><img src="${dir(a)}${a.cover||a.photos[0][0]}" alt="" loading="lazy"><span class="count">${n} photo${n>1?'s':''}${a.video?' · video':''}</span></div>`
+    const cover = n ? `<div class="cover"><img src="${dir(a)}${a.cover||a.photos[0][0]}" alt="" loading="lazy"><span class="count">${n} photo${n>1?'s':''}${a.videos.length ? ' · ' + a.videos.length + ' video' + (a.videos.length>1?'s':'') : ''}</span></div>`
                     : `<div class="cover empty"><div><b>${a.date.slice(0,4)}</b>Photos coming soon</div></div>`;
     return `<a class="album" href="#album-${a.id}">${cover}<div class="info"><small>${esc(fmtDate(a.date))}</small><h3>${esc(a.title)}</h3><span>${esc(a.location||'')}</span></div></a>`;
   };
@@ -889,7 +901,7 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
     document.getElementById('avTitle').textContent = a.title;
     document.getElementById('avMeta').textContent = [fmtDate(a.date), a.location].filter(Boolean).join(' · ');
     document.getElementById('avDesc').textContent = a.description || '';
-    document.getElementById('avVideo').innerHTML = a.video ? `<figure class="video" style="max-width:720px"><video controls preload="metadata" playsinline poster="${dir(a)}${a.video.poster}"><source src="${dir(a)}${a.video.src}" type="video/mp4"></video><figcaption>If the video doesn't play, <a href="${dir(a)}${a.video.src}" target="_blank" rel="noopener">open it directly</a>.</figcaption></figure>` : '';
+    document.getElementById('avVideo').innerHTML = a.videos.length ? `<div class="videos">${a.videos.map(v => `<figure class="video"><video controls preload="metadata" playsinline poster="${dir(a)}${v.poster}"><source src="${dir(a)}${v.src}" type="video/mp4"></video><figcaption><a href="${dir(a)}${v.src}" target="_blank" rel="noopener">Open video</a> if it doesn't play here.</figcaption></figure>`).join('')}</div>` : '';
     document.getElementById('avGrid').innerHTML = a.photos.map((p,i) => `<button type="button" data-i="${i}" aria-label="View larger: ${esc(p[1])}"><img src="${dir(a)}${p[0]}" alt="${esc(p[1])}" loading="lazy"></button>`).join('');
     document.getElementById('avEmpty').hidden = a.photos.length > 0;
     shownAlbum = a; shown = a.photos;
