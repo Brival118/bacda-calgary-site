@@ -1,3 +1,7 @@
+<?php
+/* Served through PHP so SiteGround's static-file cache never holds an old copy of the page. */
+header('Cache-Control: no-cache, must-revalidate');
+?>
 <!doctype html>
 <html lang="en">
 <head>
