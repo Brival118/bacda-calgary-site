@@ -841,7 +841,7 @@ footer.site .wrap.base{display:block;border-top:1px solid var(--forest-2);paddin
      category: christmas | meeting | social | culture | fundraiser            */
   const ALBUMS = [
     { id:"2026-christmas-party", title:"2026 Christmas Party", date:"2026-12-25", category:"christmas",
-      location:"Calgary, Alberta", description:"Our annual December 25 Christmas party, with food from our members and a gift for every child.", photos:[] },
+      location:"Calgary, Alberta", description:"Our annual December 25 Christmas party, with food from our members and a gift for every child.", photos:Array.from({length:20}, (_,i) => [String(i+1).padStart(2,'0')+".jpg", [0,1].includes(i) ? "A gift from Santa at the 2026 Christmas party" : "With Santa at the 2026 Christmas party"]) },
     { id:"2026-07-summer-bbq-sylvan-lake", title:"Summer BBQ at Sylvan Lake", date:"2026-07-25", category:"social",
       location:"Sylvan Lake, Alberta", description:"A summer day on the beach at Sylvan Lake with food, skipping rope, tug of war, dancing and plenty of fun for the kids.",
       videos:[ { src:"video-1.mp4", poster:"video-1-poster.jpg" }, { src:"video-2.mp4", poster:"video-2-poster.jpg" }, { src:"video-3.mp4", poster:"video-3-poster.jpg" } ],
